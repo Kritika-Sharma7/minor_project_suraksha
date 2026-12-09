@@ -1,8 +1,38 @@
-# 🛡️ SURAKSHA v3 — Safety Intelligence Platform
+# Suraksha — Safety Intelligence Platform
 
-> **The next generation of real-time, explainable, and probabilistic threat detection.**
+<div align="center">
+<img src="docs/suraksha-banner.svg" width="100%" alt="Suraksha — safety intelligence" />
+</div>
 
-Suraksha v3 is an advanced, edge-computing safety platform designed to provide human-centric, explainable threat detection and automated emergency dispatch. By fusing high-fidelity sensor telemetry from acoustics, kinematics, and geo-spatial data, the system employs a deterministic Finite State Machine (FSM) combined with probabilistic scoring to generate stable and actionable safety assessments.
+`Python` · `FastAPI` · `React` · `scikit-learn` · `Librosa` · `WebSocket`
+
+An academic safety-monitoring prototype combining audio, motion and GPS signals with explainable risk scoring and temporal state transitions.
+
+> Research prototype, not a certified emergency response system. Detection reliability and alert delivery have not been independently validated.
+
+## Threat engine architecture
+
+```mermaid
+flowchart TD
+ A[Sensor frames] --> B[StreamBuffer]
+ B --> C[FeatureExtractor]
+ C --> D[RiskEngine]
+ D --> E[TemporalSmoother]
+ E --> F[ConfidenceScorer]
+ F --> G[SafetyFSM]
+ G --> H[ExplainabilityEngine]
+```
+
+Pipeline based on the documented implementation in `threat_engine.py`.
+
+```mermaid
+stateDiagram-v2
+ SAFE --> WARNING
+ WARNING --> DANGER
+ DANGER --> ALERT
+```
+
+Illustrative escalation path; the engine also uses hysteresis and persistence to control transitions. Safety score is calculated as `100 - risk`. Confidence is a persistence-based heuristic, not a calibrated probability.
 
 ---
 
@@ -18,13 +48,10 @@ The system synthesizes data from three primary vectors:
 - **Geodesic Engine**: Continuous GPS isolation and velocity variance monitoring.
 
 ### 🕰️ Temporal Reasoning & Persistence
-Threat detection is temporal, not instantaneous. The engine maintains a memory of recent states, calculating trends (UP/DOWN/STABLE) and using hysteresis to eliminate false positives from transient sensor noise.
+Threat detection is temporal, not instantaneous. The engine maintains a memory of recent states, calculating trends (UP/DOWN/STABLE) and using hysteresis to reduce false positives from transient sensor noise.
 
-### 🎭 Multi-Domain Adaptive Modes
-The system dynamically swaps its weighting matrices for different contexts:
-- **Women Safety**: Focuses on isolation and acoustic distress.
-- **Elderly Monitoring**: High-sensitivity vertical acceleration drops.
-- **Industrial Safety**: Filters machinery ambient noise for chaotic kinetic patterns.
+### Adaptive safety modes
+The inspected threat engine defines recommendations for women safety and cab journey monitoring, including route deviation and unusual stops. Other modes are not confirmed in this audit.
 
 ---
 
@@ -49,8 +76,8 @@ Designed for researchers and evaluators. Inject scenario-based sensor vectors an
 - **Frontend**: React 18, TailwindCSS (Glassmorphism UI), Lucide Icons, Framer Motion.
 - **Backend**: FastAPI (Python 3.10+), WebSocket for real-time telemetry.
 - **ML Engine**: Scikit-Learn (RandomForest) for acoustic classification, Librosa for feature extraction.
-- **Database**: SQLite / SQLAlchemy for persistent incident logging.
-- **Deployment**: Ready for Vercel (Frontend) and Dockerized Cloud instances.
+- **Storage**: Incident logging is described in the original documentation; database implementation has not been verified.
+- **Deployment**: Local development instructions below; hosted deployment has not been verified.
 
 ---
 
@@ -107,6 +134,12 @@ suraksha/
 ---
 
 ## 🎓 Academic Contribution
-Suraksha v3 was developed as a finalized, professional-grade solution for the Minor Project evaluation. It demonstrates the integration of **Signal Processing, Machine Learning, and Real-time Distributed Systems** in a mission-critical safety application.
+Suraksha was developed for a Minor Project evaluation, exploring the integration of signal processing, machine learning and real-time software systems.
 
-*Build: v3.2.4-Gold • Cryptographic Audit Trail Active • Proudly developed for Advanced Safety Intelligence.*
+## Limitations
+
+Sensor permissions, signal quality, connectivity and notification configuration affect operation. False positives and missed detections are possible. Do not rely on this prototype as a substitute for emergency services.
+
+---
+
+<div align="center"><sub>KS / DIGITAL LAB · DESIGNED TO LEARN. BUILT TO CREATE.</sub></div>
